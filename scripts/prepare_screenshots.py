@@ -14,6 +14,8 @@ OUTPUT_DIR = ROOT / "assets" / "screenshots"
 MAX_WIDTH = 1280
 BUDGET_BYTES = 150 * 1024
 
+# Artifact and store captures for refreshed galleries are curated separately;
+# see marketing/screenshots/2026-12-08-catalog-refresh.md for provenance.
 SOURCES = {
     "codecaps": [
         ("/Users/jay/Code/CodeCaps/docs/screenshots/glance-light.png", "glance-light.webp", "CodeCaps menu bar view showing supported provider quotas and reset countdowns", "Quotas, reset windows, and pacing in the menu bar view."),
@@ -27,10 +29,6 @@ SOURCES = {
         ("/Users/jay/Code/Usage-Monitor/docs/asc/screenshots/local/iphone/overview.png", "overview.webp", "Usage Monitor Local overview with on-device subscription costs", "On-device subscription cost tracking and quota monitoring."),
         ("/Users/jay/Code/Usage-Monitor/docs/asc/screenshots/local/iphone/providers.png", "providers.webp", "Usage Monitor Local provider breakdown", "Detailed usage breakdown across supported AI providers."),
     ],
-    "clutch": [
-        ("/Users/jay/Code/Clutch/e2e/web-visual.spec.ts-snapshots/web-home-chromium-linux.png", "dashboard.webp", "Clutch local agent dashboard and active tasks", "Local coding agent interface with DeepSeek and MiniMax support."),
-        ("/Users/jay/Code/Clutch/e2e/web-visual.spec.ts-snapshots/web-settings-chromium-linux.png", "settings.webp", "Clutch model and agent settings", "Configuration panel for local models, tools, and execution environments."),
-    ],
     "botfleet": [
         ("/Users/jay/Code/BotFleet/docs/screenshots/marketplace.png", "marketplace.webp", "BotFleet agent marketplace and automation skills", "Catalog of autonomous agents and customizable routines."),
         ("/Users/jay/Code/BotFleet/docs/screenshots/agent-profile-desktop.png", "agent-profile.webp", "BotFleet desktop agent workspace", "Interactive desktop workspace for supervising running agents."),
@@ -40,12 +38,7 @@ SOURCES = {
         ("/Users/jay/Code/Socratic-Trade/test/e2e/visual.spec.ts-snapshots/console-autonomy-desk-chromium-linux.png", "autonomy-desk.webp", "Socratic Trade autonomy desk and signal monitor", "Signal analysis, autonomous execution desk, and risk controls."),
         ("/Users/jay/Code/Socratic-Trade/test/e2e/visual.spec.ts-snapshots/login-chromium-linux.png", "login.webp", "Socratic Trade secure sign-in and account portal", "Secure workspace entry with multi-factor authentication."),
     ],
-    "congress-trade": [
-        ("/Users/jay/Code/Congress.Trade/docs/brand/app-store-screenshots/iphone_69/iphone_69_01_feed.png", "feed.webp", "Congress.Trade public disclosure feed", "Real-time public STOCK Act disclosure feed and trade analysis."),
-        ("/Users/jay/Code/Congress.Trade/docs/brand/app-store-screenshots/iphone_69/iphone_69_02_trends.png", "trends.webp", "Congress.Trade politician trading trends", "Aggregate volume, ticker trends, and committee trading patterns."),
-    ],
     "contactlogo": [
-        ("/Users/jay/Code/ContactLogo/web/tests/e2e/visual.spec.ts-snapshots/homepage-chromium-linux.png", "search.webp", "ContactLogo vector brand search and preview", "Instant vector brand logo lookup and high-resolution contact artwork."),
         ("/Users/jay/Code/ContactLogo/web/tests/e2e/visual.spec.ts-snapshots/settings-chromium-linux.png", "settings.webp", "ContactLogo synchronization preferences", "Google and iCloud contact card sync and artwork preferences."),
     ],
     "autorotate": [
@@ -56,11 +49,8 @@ SOURCES = {
         ("/Users/jay/Code/FleetLink/docs/screenshots/landing-hero.png", "landing-hero.webp", "FleetLink dashboard listing live shares with their owner, team, and expiry", "Every share carries its owner, its team, and the day it expires."),
         ("/Users/jay/Code/FleetLink/docs/screenshots/handoff.png", "handoff.webp", "FleetLink handoff steps showing the fleet-share command and a share link", "One command publishes the share; the link goes where the work is."),
     ],
-    "hoghunter": [
-        ("/tmp/hoghunter-ios.png", "companion.webp", "HogHunter iOS companion inspecting Mac resource usage", "HogHunter companion on iPhone monitoring Mac resource usage over local Wi-Fi."),
-    ],
     "dealdex": [
-        ("/Users/jay/Code/DealDex/docs/screenshots/scan-results.png", "scan-results.webp", "DealDex market scan with live Mercari listings, verdicts, and desk ranges", "A live scan comparing listing asks against market references."),
+        ("/Users/jay/Code/DealDex/docs/screenshots/scan-results.png", "scan-results.webp", "DealDex example scan with listing prices and market comparisons", "Example market scan comparing listing prices with available reference prices."),
     ],
 }
 

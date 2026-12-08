@@ -52,7 +52,11 @@ LINK_RULES = {
     "brew": re.compile(r"^brew install (--cask )?[a-z0-9/_-]+$"),
 }
 LINK_RULES["source"] = LINK_RULES["github"]
-LINK_RULES["download"] = re.compile(r"^https://github\.com/Simple-With-Us/[A-Za-z0-9._-]+/releases/latest/download/[A-Za-z0-9._-]+\.dmg$")
+LINK_RULES["download"] = re.compile(
+    r"^https://github\.com/Simple-With-Us/(?:"
+    r"[A-Za-z0-9._-]+/releases/latest/download/[A-Za-z0-9._-]+\.dmg"
+    r"|Clutch/releases/latest/download/Clutch-mac-arm64\.zip)$"
+)
 PUBLIC_SOURCE_REPOS = {
     "CodeCaps", "Usage-Monitor", "Clutch", "HogHunter", "BotFleet",
     "Socratic-Trade", "Congress.Trade", "ContactLogo", "DealDex", "Autorotate",
