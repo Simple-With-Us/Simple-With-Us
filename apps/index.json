@@ -297,7 +297,7 @@
         "website": "https://botfleet.app/",
         "github": "https://github.com/Simple-With-Us/BotFleet",
         "appStore": null,
-        "testFlight": "https://testflight.apple.com/join/ER6sPNMh",
+        "testFlight": null,
         "brew": null
       },
       "bundleIds": [
@@ -312,19 +312,19 @@
       "availability": {
         "iOS": {
           "status": "beta",
-          "label": "TestFlight beta",
-          "channel": "testFlight",
-          "url": "https://testflight.apple.com/join/ER6sPNMh",
-          "verifiedOn": "2026-09-26",
-          "verification": "Product-specific TestFlight page returned HTTP 200; enrollment was not tested."
+          "label": "TestFlight beta is not accepting new testers",
+          "channel": null,
+          "url": null,
+          "verifiedOn": "2026-12-08",
+          "verification": "Apple’s product-specific invite reports that it is not accepting new testers. Existing tester access was not checked."
         },
         "macOS": {
           "status": "beta",
-          "label": "macOS beta download",
+          "label": "Latest macOS beta release",
           "channel": "download",
-          "url": "https://github.com/Simple-With-Us/BotFleet/releases/latest/download/BotFleet.dmg",
-          "verifiedOn": "2026-09-26",
-          "verification": "Direct DMG URL returned HTTP 200 after redirects; installation was not tested."
+          "url": "https://github.com/Simple-With-Us/BotFleet/releases/latest",
+          "verifiedOn": "2026-12-08",
+          "verification": "GitHub Latest resolves to the native Mac release; installation was not tested."
         },
         "Web": {
           "status": "source",
