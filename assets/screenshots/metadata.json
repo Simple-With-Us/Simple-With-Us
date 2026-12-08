@@ -70,18 +70,25 @@
   ],
   "clutch": [
     {
-      "src": "/assets/screenshots/clutch/dashboard.webp",
+      "src": "/assets/screenshots/clutch/mac-native-permission.webp",
       "width": 1280,
-      "height": 720,
-      "alt": "Clutch local agent dashboard and active tasks",
-      "caption": "Local coding agent interface with DeepSeek and MiniMax support."
+      "height": 935,
+      "alt": "Clutch Mac workspace showing a coding thread and a tool permission card",
+      "caption": "Review a tool request before allowing it, or reject it. Shown with sample data."
     },
     {
-      "src": "/assets/screenshots/clutch/settings.webp",
-      "width": 1280,
-      "height": 720,
-      "alt": "Clutch model and agent settings",
-      "caption": "Configuration panel for local models, tools, and execution environments."
+      "src": "/assets/screenshots/clutch/ios-threads.webp",
+      "width": 1206,
+      "height": 2622,
+      "alt": "Clutch iPhone thread list with project navigation and a thread filter",
+      "caption": "Find coding threads and switch projects in the iPhone companion. Shown with sample data."
+    },
+    {
+      "src": "/assets/screenshots/clutch/ios-project-usage.webp",
+      "width": 1206,
+      "height": 2622,
+      "alt": "Clutch iPhone Project Usage with filters for coding tool, host, and activity date",
+      "caption": "Review recorded token usage and filter by tool, host, or activity date. Shown with sample data."
     }
   ],
   "botfleet": [
@@ -125,27 +132,27 @@
   ],
   "congress-trade": [
     {
-      "src": "/assets/screenshots/congress-trade/feed.webp",
+      "src": "/assets/screenshots/congress-trade/app-store-trends-ios.webp",
       "width": 1280,
       "height": 2781,
-      "alt": "Congress.Trade public disclosure feed",
-      "caption": "Real-time public STOCK Act disclosure feed and trade analysis."
+      "alt": "Congress.Trade Trends screen on iPhone",
+      "caption": "Explore trends across publicly disclosed trades."
     },
     {
-      "src": "/assets/screenshots/congress-trade/trends.webp",
+      "src": "/assets/screenshots/congress-trade/app-store-trades-ios.webp",
       "width": 1280,
       "height": 2781,
-      "alt": "Congress.Trade politician trading trends",
-      "caption": "Aggregate volume, ticker trends, and committee trading patterns."
+      "alt": "Congress.Trade Trades feed on iPhone",
+      "caption": "Browse reported trades and open the original disclosures."
     }
   ],
   "contactlogo": [
     {
-      "src": "/assets/screenshots/contactlogo/search.webp",
+      "src": "/assets/screenshots/contactlogo/import-review.webp",
       "width": 1280,
       "height": 937,
-      "alt": "ContactLogo vector brand search and preview",
-      "caption": "Instant vector brand logo lookup and high-resolution contact artwork."
+      "alt": "ContactLogo web import and approval workflow",
+      "caption": "Import a contact file or connect Google Contacts, then review the proposed logos."
     },
     {
       "src": "/assets/screenshots/contactlogo/settings.webp",
@@ -189,11 +196,25 @@
   ],
   "hoghunter": [
     {
-      "src": "/assets/screenshots/hoghunter/companion.webp",
+      "src": "/assets/screenshots/hoghunter/overview-ios.webp",
       "width": 1280,
       "height": 2781,
-      "alt": "HogHunter iOS companion inspecting Mac resource usage",
-      "caption": "HogHunter companion on iPhone monitoring Mac resource usage over local Wi-Fi."
+      "alt": "HogHunter iPhone Overview with sample Mac usage and server status",
+      "caption": "Overview brings Mac activity and configured server alerts together."
+    },
+    {
+      "src": "/assets/screenshots/hoghunter/server-activity-ios.webp",
+      "width": 1280,
+      "height": 2781,
+      "alt": "HogHunter iPhone Server Activity page with CPU, memory, and swap charts",
+      "caption": "Inspect CPU, memory, and swap on a configured server."
+    },
+    {
+      "src": "/assets/screenshots/hoghunter/upkeep-ios.webp",
+      "width": 1280,
+      "height": 2781,
+      "alt": "HogHunter iPhone Upkeep page with sample disk cleaner results",
+      "caption": "Review reclaimable Mac clutter and cleanup options from iPhone."
     }
   ],
   "dealdex": [
@@ -201,8 +222,8 @@
       "src": "/assets/screenshots/dealdex/scan-results.webp",
       "width": 1280,
       "height": 800,
-      "alt": "DealDex market scan with live Mercari listings, verdicts, and desk ranges",
-      "caption": "A live scan comparing listing asks against market references."
+      "alt": "DealDex example scan with listing prices and market comparisons",
+      "caption": "Example market scan comparing listing prices with available reference prices."
     }
   ]
 }

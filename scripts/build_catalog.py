@@ -52,7 +52,12 @@ LINK_RULES = {
     "brew": re.compile(r"^brew install (--cask )?[a-z0-9/_-]+$"),
 }
 LINK_RULES["source"] = LINK_RULES["github"]
-LINK_RULES["download"] = re.compile(r"^https://github\.com/Simple-With-Us/[A-Za-z0-9._-]+/releases/latest/download/[A-Za-z0-9._-]+\.dmg$")
+LINK_RULES["download"] = re.compile(
+    r"^https://github\.com/Simple-With-Us/(?:"
+    r"[A-Za-z0-9._-]+/releases/latest/download/[A-Za-z0-9._-]+\.dmg"
+    r"|Clutch/releases/latest/download/Clutch-mac-arm64\.zip"
+    r"|BotFleet/releases/latest)$"
+)
 PUBLIC_SOURCE_REPOS = {
     "CodeCaps", "Usage-Monitor", "Clutch", "HogHunter", "BotFleet",
     "Socratic-Trade", "Congress.Trade", "ContactLogo", "DealDex", "Autorotate",
@@ -221,7 +226,7 @@ def badge(channel: str, url: str, slug: str, provider_token, platform: str) -> s
                 f'<span class="badge-tile"><img src="/assets/badges/testflight-icon.png" alt="" width="30" height="30"></span>'
                 f'<span class="badge-lines"><span class="badge-l1">Join the beta on</span>'
                 f'<span class="badge-l2">Apple TestFlight</span></span></a>')
-    if channel == "download":
+    if channel == "download" and not url.endswith("/releases/latest"):
         return (f'<a class="badge" href="{attr(url)}" rel="noopener" '
                 f'aria-label="Download the macOS beta">'
                 f'<span class="badge-tile">{_DOWNLOAD_GLYPH}</span>'

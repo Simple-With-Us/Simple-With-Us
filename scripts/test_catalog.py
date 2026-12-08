@@ -269,6 +269,7 @@ class CatalogContractTests(unittest.TestCase):
         private_app = next(app for app in data["apps"] if app["slug"] == "dealdex")
         private_app["links"]["github"] = "https://github.com/Simple-With-Us/Personal-Site"
         botfleet = next(app for app in data["apps"] if app["slug"] == "botfleet")
+        botfleet["availability"]["iOS"]["channel"] = "testFlight"
         botfleet["availability"]["iOS"]["url"] = "https://testflight.apple.com/"
         errors = catalog.lint(data)
         self.assertTrue(any("source repository has not been verified public" in error for error in errors), errors)

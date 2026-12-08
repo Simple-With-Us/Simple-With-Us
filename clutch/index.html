@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
-<title>Clutch.Codes — Simple With Us</title><meta name="description" content="Run a local coding agent with DeepSeek and MiniMax support, on your Mac and from your iPhone."><link rel="canonical" href="https://simplewithus.com/clutch/"><meta property="og:type" content="website"><meta property="og:title" content="Clutch.Codes — Simple With Us"><meta property="og:description" content="Run a local coding agent with DeepSeek and MiniMax support, on your Mac and from your iPhone."><meta property="og:url" content="https://simplewithus.com/clutch/"><link rel="stylesheet" href="/assets/site.css?v=751aceef665a">  <link rel="icon" href="/assets/logos/swu-favicon-32-light.png" type="image/png" sizes="32x32">
+<title>Clutch.Codes — Simple With Us</title><meta name="description" content="Run coding agents on a host you control and follow their work from Mac or iPhone."><link rel="canonical" href="https://simplewithus.com/clutch/"><meta property="og:type" content="website"><meta property="og:title" content="Clutch.Codes — Simple With Us"><meta property="og:description" content="Run coding agents on a host you control and follow their work from Mac or iPhone."><meta property="og:url" content="https://simplewithus.com/clutch/"><link rel="stylesheet" href="/assets/site.css?v=751aceef665a">  <link rel="icon" href="/assets/logos/swu-favicon-32-light.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/assets/logos/swu-favicon-32-light.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: light)"> <!-- pragma: allowlist secret -->
   <link rel="icon" href="/assets/logos/swu-favicon-32-dark.png" type="image/png" sizes="32x32" media="(prefers-color-scheme: dark)">
   <link rel="apple-touch-icon" href="/assets/logos/swu-favicon-180-light.png">
@@ -17,28 +17,36 @@
 <div class="app-identity">
     <img class="app-icon" src="/assets/app-icons/clutch.png" alt="" width="80" height="80">
     <h1>Clutch.Codes</h1>
-  </div><!-- catalog:identity:end --><p class="lede">Run a local coding agent with DeepSeek and MiniMax support, on your Mac and from your iPhone.</p><!-- catalog:availability:start -->
+  </div><!-- catalog:identity:end --><p class="lede">Run coding agents on a host you control.  Work in the native Mac app or web interface, and use the iPhone companion with a supported paired host.  Available models and tools depend on the engine and profile you configure.</p><!-- catalog:availability:start -->
 <section class="availability" aria-labelledby="availability-title">
   <h2 id="availability-title">Availability</h2>
   <ul class="availability-list">
-    <li><strong>macOS</strong><span><a href="https://github.com/Simple-With-Us/Clutch" rel="noopener">Build from public source<span aria-hidden="true"> ↗</span></a></span></li>
-    <li><strong>iOS</strong><span>iOS app coming soon</span></li>
+    <li><strong>macOS</strong><span><a class="badge" href="https://github.com/Simple-With-Us/Clutch/releases/latest/download/Clutch-mac-arm64.zip" rel="noopener" aria-label="Download the macOS beta"><span class="badge-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4v11.2m0 0 4.3-4.3M12 14.6 7.7 10.3"/><path d="M4.2 17.4v1.4a1.8 1.8 0 0 0 1.8 1.8h12a1.8 1.8 0 0 0 1.8-1.8v-1.4"/></svg></span><span class="badge-lines"><span class="badge-l1">Download the</span><span class="badge-l2">macOS Beta</span></span></a></span></li>
+    <li><strong>iOS</strong><span><a class="badge" href="https://testflight.apple.com/join/fdxMTF1F" rel="noopener" aria-label="Join the beta on Apple TestFlight"><span class="badge-tile"><img src="/assets/badges/testflight-icon.png" alt="" width="30" height="30"></span><span class="badge-lines"><span class="badge-l1">Join the beta on</span><span class="badge-l2">Apple TestFlight</span></span></a></span></li>
   </ul>
   <div class="btn-row">
     <a class="btn btn-secondary" href="/clutch/support.html">Contact</a>
   </div>
-</section><!-- catalog:availability:end --><h2>iPhone App</h2><p>The Clutch iPhone app connects to Clutch running on your own Mac, over your local network or Tailscale, and works with both DeepSeek and MiniMax models.&nbsp; It is built and its store record is registered, but no public beta has gone out, so this page offers no install link.</p>
+</section><!-- catalog:availability:end --><h2>On Mac and iPhone</h2><p>Clutch supports coding profiles and engine bridges for providers including DeepSeek, MiniMax, and Muse Code.  Review chats, tool activity, and permission requests in the native app.  Use the iPhone beta with a compatible host you have paired; remote access depends on the host setup.</p>
 
   <section class="screenshots" aria-labelledby="screenshots-title">
     <h2 id="screenshots-title">Screenshots</h2>
+    <h3>Mac</h3>
     <div class="screenshot-grid">
       <figure class="screenshot-card">
-        <img src="/assets/screenshots/clutch/dashboard.webp" alt="Clutch local agent dashboard and active tasks" width="1280" height="720" loading="lazy" decoding="async">
-        <figcaption>Local coding agent interface with DeepSeek and MiniMax support.</figcaption>
+        <img src="/assets/screenshots/clutch/mac-native-permission.webp" alt="Clutch Mac workspace showing a coding thread and a tool permission card" width="1280" height="935" loading="lazy" decoding="async">
+        <figcaption>Review a tool request before allowing it, or reject it. Shown with sample data.</figcaption>
+      </figure>
+    </div>
+    <h3>iPhone</h3>
+    <div class="screenshot-grid">
+      <figure class="screenshot-card">
+        <img src="/assets/screenshots/clutch/ios-threads.webp" alt="Clutch iPhone thread list with project navigation and a thread filter" width="1206" height="2622" loading="lazy" decoding="async">
+        <figcaption>Find coding threads and switch projects in the iPhone companion. Shown with sample data.</figcaption>
       </figure>
       <figure class="screenshot-card">
-        <img src="/assets/screenshots/clutch/settings.webp" alt="Clutch model and agent settings" width="1280" height="720" loading="lazy" decoding="async">
-        <figcaption>Configuration panel for local models, tools, and execution environments.</figcaption>
+        <img src="/assets/screenshots/clutch/ios-project-usage.webp" alt="Clutch iPhone Project Usage with filters for coding tool, host, and activity date" width="1206" height="2622" loading="lazy" decoding="async">
+        <figcaption>Review recorded token usage and filter by tool, host, or activity date. Shown with sample data.</figcaption>
       </figure>
     </div>
   </section>
