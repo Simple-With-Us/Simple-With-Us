@@ -29,3 +29,7 @@ Two hosting facts worth recording: `clutch.codes` is registered but does not res
 ## Archived apps
 
 An app with `archived: true` is omitted from the active shelves and rendered at the end of the homepage, after service status, inside a native `details` section labeled "Archived".  It is closed by default and works without JavaScript.  Existing product and support URLs remain reachable.  Autorotate is archived at the owner's request; its Mac TestFlight invitation is no longer published in the manifest or generated pages.
+
+## December 8, 2026: Clutch releases
+
+The older Clutch availability and DNS observations above are historical.  Apple served the named Clutch.Codes iPhone TestFlight invitation, and the public GitHub release provides an Apple silicon Mac ZIP.  Neither check establishes beta enrollment, installation, or a connection to any particular host.
