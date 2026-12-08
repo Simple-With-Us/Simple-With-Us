@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated": "2026-11-13",
+  "updated": "2026-12-08",
   "notes": "Public release facts for the catalog and product pages.  Availability is per platform; a null URL means no public install action.  Run python3 scripts/build_catalog.py after editing.  Verification describes the evidence checked on that date, not a promise that a beta invite is open.",
   "teamId": "CC8UTF7ATG",
   "appStoreProviderToken": null,
@@ -8,7 +8,7 @@
     {
       "slug": "codecaps",
       "name": "CodeCaps",
-      "tagline": "Track AI quota, spot usage anomalies, and keep selected providers in a floating window.",
+      "tagline": "See AI plan quotas, reset times, and usage pace on Mac and iPhone.",
       "shelf": "coding",
       "platforms": [
         "macOS",
@@ -58,7 +58,7 @@
     {
       "slug": "usage-client",
       "name": "Usage Monitor Client",
-      "tagline": "View data from your self-hosted Usage Monitor server on iPhone.",
+      "tagline": "Follow usage, costs, and budgets from your own Usage Monitor server on iPhone.",
       "shelf": "coding",
       "platforms": [
         "iOS",
@@ -108,7 +108,7 @@
     {
       "slug": "usage-local",
       "name": "Usage Monitor Local",
-      "tagline": "Track supported provider usage and manual subscription costs on iPhone.",
+      "tagline": "Track AI subscriptions and supported usage readings on iPhone, without a server.",
       "shelf": "coding",
       "platforms": [
         "iOS"
@@ -149,14 +149,14 @@
     {
       "slug": "clutch",
       "name": "Clutch.Codes",
-      "tagline": "Run a local coding agent with DeepSeek and MiniMax support, on your Mac and from your iPhone.",
+      "tagline": "Run coding agents on a host you control and follow their work from Mac or iPhone.",
       "shelf": "coding",
       "platforms": [
         "macOS",
         "iOS"
       ],
-      "status": "source",
-      "statusText": "Mac from source · iOS app coming soon",
+      "status": "beta",
+      "statusText": "Apple silicon Mac download · iPhone TestFlight beta",
       "icon": "/assets/app-icons/clutch.png",
       "accent": "#0ea5e9",
       "page": "/clutch/",
@@ -165,7 +165,7 @@
         "website": null,
         "github": "https://github.com/Simple-With-Us/Clutch",
         "appStore": null,
-        "testFlight": null,
+        "testFlight": "https://testflight.apple.com/join/fdxMTF1F",
         "brew": null
       },
       "bundleIds": [
@@ -179,27 +179,27 @@
       "associatedDomains": false,
       "availability": {
         "macOS": {
-          "status": "source",
-          "label": "Build from public source",
-          "channel": "source",
-          "url": "https://github.com/Simple-With-Us/Clutch",
-          "verifiedOn": "2026-09-26",
-          "verification": "Public repository returned HTTP 200; installation was not tested."
+          "status": "beta",
+          "label": "Download for Apple silicon",
+          "channel": "download",
+          "url": "https://github.com/Simple-With-Us/Clutch/releases/latest/download/Clutch-mac-arm64.zip",
+          "verifiedOn": "2026-12-08",
+          "verification": "The public GitHub release provides an Apple silicon ZIP.  Installation was not tested."
         },
         "iOS": {
-          "status": "unverified",
-          "label": "iOS app coming soon",
-          "channel": null,
-          "url": null,
-          "verifiedOn": "2026-10-03",
-          "verification": "The iOS app is built and merged in the public repository.  The fleet Apple registry synced 2026-10-03 records codes.clutch.ios as app 6817951255, but no build has been uploaded to it, so no install link is offered.  The macOS app has no App Store Connect record and ships from source."
+          "status": "beta",
+          "label": "TestFlight beta",
+          "channel": "testFlight",
+          "url": "https://testflight.apple.com/join/fdxMTF1F",
+          "verifiedOn": "2026-12-08",
+          "verification": "Apple served the named Clutch.Codes TestFlight invitation.  This does not establish remaining slots or device enrollment."
         }
       }
     },
     {
       "slug": "muster",
       "name": "Muster",
-      "tagline": "Inspect fleet configuration, services, and Mac and server health from a native Mac app.",
+      "tagline": "Check fleet health, coding seats, and configuration drift from a native Mac app.",
       "shelf": "coding",
       "platforms": [
         "macOS"
@@ -236,7 +236,7 @@
     {
       "slug": "ai-fleet-coordinator",
       "name": "AI Fleet Coordinator",
-      "tagline": "Shared tools, scripts, configuration, protocols, and documentation for a multi-agent coding fleet.",
+      "tagline": "Coordinate coding agents, reviews, and repository workflows across Mac and Linux.",
       "shelf": "coding",
       "platforms": [
         "macOS",
@@ -280,7 +280,7 @@
     {
       "slug": "botfleet",
       "name": "BotFleet",
-      "tagline": "Run and inspect AI bots from one workspace.",
+      "tagline": "Organize an AI bot team, choose its engines, and review conversations and approvals.",
       "shelf": "coding",
       "platforms": [
         "iOS",
@@ -339,7 +339,7 @@
     {
       "slug": "socratic-trade",
       "name": "Socratic Trade",
-      "tagline": "Review AI-generated trading proposals and manage broker execution.",
+      "tagline": "Review AI trade proposals, compare team decisions, and manage supported broker accounts.",
       "shelf": "financial",
       "platforms": [
         "Web",
@@ -387,7 +387,7 @@
     {
       "slug": "congress-trade",
       "name": "Congress.Trade",
-      "tagline": "Explore public trading disclosures and inspect source filings.",
+      "tagline": "Search public U.S. government trade disclosures and open the original filings.",
       "shelf": "financial",
       "platforms": [
         "Web",
@@ -436,7 +436,7 @@
     {
       "slug": "hoghunter",
       "name": "HogHunter",
-      "tagline": "Track CPU and memory hogs on your Mac, clean up disk clutter, and check or control it all from your iPhone.",
+      "tagline": "Find what is using CPU, memory, or disk on your Mac, and check in from iPhone.",
       "shelf": "utility",
       "platforms": [
         "macOS",
@@ -489,7 +489,7 @@
     {
       "slug": "contactlogo",
       "name": "ContactLogo",
-      "tagline": "Review suggested company logos before applying them to contacts.",
+      "tagline": "Give business contacts recognizable logos, with each suggested change up for review.",
       "shelf": "utility",
       "platforms": [
         "iOS",
@@ -558,7 +558,7 @@
     {
       "slug": "dealdex",
       "name": "DealDex",
-      "tagline": "Compare Pokémon card listing prices with available market sources.",
+      "tagline": "Compare Pokémon card asking prices with available market references before buying.",
       "shelf": "utility",
       "platforms": [
         "iOS",
@@ -616,7 +616,7 @@
     {
       "slug": "autorotate",
       "name": "Autorotate",
-      "tagline": "Manage supported credential rotations with verification and an audit trail.",
+      "tagline": "Rotate supported credentials, deliver replacements to selected targets, and verify the result.",
       "shelf": "utility",
       "platforms": [
         "iOS",
@@ -685,7 +685,7 @@
     {
       "slug": "fleetlink",
       "name": "FleetLink",
-      "tagline": "Share files, previews, and small static sites through links that expire on a schedule.",
+      "tagline": "Share files, folders, or links with an expiry and optional password protection.",
       "shelf": "utility",
       "platforms": [
         "iOS",
