@@ -34,6 +34,13 @@
       "height": 1182,
       "alt": "CodeCaps optional Fleet view showing quota readings from configured Macs",
       "caption": "Combine readings from configured Macs in the optional Fleet view."
+    },
+    {
+      "src": "/assets/screenshots/codecaps/ios-fleet-status.webp",
+      "width": 1206,
+      "height": 2622,
+      "alt": "CodeCaps on iPhone showing quota bars and reset times for five providers",
+      "caption": "Check provider quotas and reset times from iPhone. Shown with sample data."
     }
   ],
   "usage-client": [
