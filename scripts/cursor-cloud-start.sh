@@ -22,8 +22,8 @@ REPO_NAME="Simple-With-Us"
 # secrets, the Cursor dashboard secrets would be added here.  Today
 # the repo intentionally has none, so we just note that and return.
 
-if [ -n "${INFISICAL_CLIENT_ID:-}" ] || [ -n "${INFISICAL_CLIENT_SECRET:-}" ]; then
-  echo "[cursor-cloud-start] ${REPO_NAME}: dashboard secrets present but no Infisical project is configured for this repo; ignoring"
+if [ -n "${INFISICAL_UM_READ_TOKEN:-${INFISICAL_TOKEN:-}}" ]; then
+  echo "[cursor-cloud-start] ${REPO_NAME}: a scoped read token is present but no Infisical project is configured for this repo; ignoring"
 else
   echo "[cursor-cloud-start] ${REPO_NAME}: no secrets required (static HTML catalog)"
 fi
