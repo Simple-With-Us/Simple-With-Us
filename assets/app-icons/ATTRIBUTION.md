@@ -3,7 +3,7 @@
 The slug-named icons in this folder (`<slug>.png`, `clutch-wordmark.svg`,
 `socratic-trade.svg`) are 128 px downscales of each app's own canonical master,
 rendered with `sips -Z 128`.  Each app's repository is the single source of
-truth for its mark; the fleet logo set in `jaywedgeworth22/ai-fleet-coordinator`
+truth for its mark; the fleet logo set in `Simple-With-Us/AI-Fleet-Coordinator`
 (`agent-logos/app-*.png`) is a convenience mirror and must not be treated as
 authoritative.
 
