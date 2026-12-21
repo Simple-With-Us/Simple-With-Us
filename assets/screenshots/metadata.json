@@ -121,6 +121,15 @@
       "caption": "Automated background routines and scheduled task execution."
     }
   ],
+  "muster": [
+    {
+      "src": "/assets/screenshots/muster/apps-and-work.webp",
+      "width": 856,
+      "height": 880,
+      "alt": "Muster Apps and Work view listing a sample pull request, a claim, and a Mac task lane",
+      "caption": "Review pull requests, work claims, and local task lanes together. Shown with sample data."
+    }
+  ],
   "socratic-trade": [
     {
       "src": "/assets/screenshots/socratic-trade/autonomy-desk.webp",

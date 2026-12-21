@@ -714,11 +714,11 @@
       "availability": {
         "iOS": {
           "status": "unverified",
-          "label": "Not available to install yet",
+          "label": "No public download listed",
           "channel": null,
           "url": null,
-          "verifiedOn": "2026-10-03",
-          "verification": "The iOS build is an App Clip, and the fleet Apple registry synced 2026-10-02 carries no App Store Connect record for it.  Apple does not invoke an App Clip on a device without its parent app, so the clip cannot open today and no install link is offered."
+          "verifiedOn": "2026-12-21",
+          "verification": "Public source includes an iPhone app, a share extension, and an App Clip. The product website does not publish an App Store or TestFlight install link, and Apple's U.S. storefront did not return a public listing for the app. Private beta availability was not checked."
         },
         "Web": {
           "status": "live",
