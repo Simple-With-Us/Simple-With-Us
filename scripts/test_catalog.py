@@ -114,6 +114,16 @@ class CatalogContractTests(unittest.TestCase):
     def setUpClass(cls):
         cls.data = json.loads(catalog.DATA.read_text())
 
+    def test_muster_and_fleet_coordinator_have_distinct_artwork(self):
+        apps = {app["slug"]: app for app in self.data["apps"]}
+        muster = apps["muster"]["icon"]
+        coordinator = apps["ai-fleet-coordinator"]["icon"]
+        self.assertNotEqual(muster, coordinator)
+        self.assertNotEqual(
+            (catalog.ROOT / muster.lstrip("/")).read_bytes(),
+            (catalog.ROOT / coordinator.lstrip("/")).read_bytes(),
+        )
+
     def test_current_release_facts_and_detail_regions(self):
         self.assertEqual([], catalog.lint(self.data))
         for app in self.data["apps"]:

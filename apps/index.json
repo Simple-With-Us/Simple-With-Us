@@ -254,7 +254,7 @@
       ],
       "status": "source",
       "statusText": "Tools from public source",
-      "icon": "/assets/app-icons/muster.png",
+      "icon": "/assets/app-icons/fleet.png",
       "accent": "#0284c7",
       "page": "/ai-fleet-coordinator/",
       "support": "/ai-fleet-coordinator/support.html",
