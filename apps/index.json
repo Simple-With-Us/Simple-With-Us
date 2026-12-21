@@ -199,7 +199,7 @@
     {
       "slug": "muster",
       "name": "Muster",
-      "tagline": "Check fleet health, coding seats, and configuration drift from a native Mac app.",
+      "tagline": "Check coding seats, services, and configuration drift on Mac; review a plan before making supported changes.",
       "shelf": "coding",
       "platforms": [
         "macOS",
@@ -246,7 +246,7 @@
     {
       "slug": "ai-fleet-coordinator",
       "name": "AI Fleet Coordinator",
-      "tagline": "Coordinate coding agents, reviews, and repository workflows across Mac and Linux.",
+      "tagline": "Track work, hand off coding tasks, review changes, and check fleet health across Mac and Linux.",
       "shelf": "coding",
       "platforms": [
         "macOS",
@@ -290,7 +290,7 @@
     {
       "slug": "botfleet",
       "name": "BotFleet",
-      "tagline": "Organize an AI bot team, choose its engines, and review conversations and approvals.",
+      "tagline": "Run a self-hosted bot team with model fallbacks, project threads, approvals, and scheduled routines.",
       "shelf": "coding",
       "platforms": [
         "iOS",
@@ -322,19 +322,19 @@
       "availability": {
         "iOS": {
           "status": "beta",
-          "label": "TestFlight beta is not accepting new testers",
+          "label": "TestFlight beta; public enrollment not confirmed",
           "channel": null,
           "url": null,
-          "verifiedOn": "2026-12-08",
-          "verification": "Apple’s product-specific invite reports that it is not accepting new testers. Existing tester access was not checked."
+          "verifiedOn": "2026-12-21",
+          "verification": "The published Apple invite showed a generic TestFlight page without an app-specific enrollment control. Existing tester access was not checked."
         },
         "macOS": {
           "status": "beta",
           "label": "Latest macOS beta release",
           "channel": "download",
           "url": "https://github.com/Simple-With-Us/BotFleet/releases/latest",
-          "verifiedOn": "2026-12-08",
-          "verification": "GitHub Latest resolves to the native Mac release; installation was not tested."
+          "verifiedOn": "2026-12-21",
+          "verification": "GitHub Latest resolves to the native Apple silicon Mac beta; installation was not tested."
         },
         "Web": {
           "status": "source",

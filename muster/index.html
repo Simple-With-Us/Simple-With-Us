@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Muster — Fleet Administration · Simple With Us</title>
-  <meta name="description" content="Check fleet health, coding seats, and configuration drift from a native Mac app.">
+  <meta name="description" content="Check coding seats, services, and configuration drift on Mac; review a plan before making supported changes.">
   <link rel="canonical" href="https://simplewithus.com/muster/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Muster · Simple With Us">
-  <meta property="og:description" content="Check fleet health, coding seats, and configuration drift from a native Mac app.">
+  <meta property="og:description" content="Check coding seats, services, and configuration drift on Mac; review a plan before making supported changes.">
   <meta property="og:url" content="https://simplewithus.com/muster/">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0e14" media="(prefers-color-scheme: dark)">
@@ -51,16 +51,18 @@
   </div>
 </section><!-- catalog:availability:end -->
 <h2>Fleet Administration On Your Mac</h2>
-<p>Muster is a native SwiftUI app for macOS 14 and later.  It keeps the Mac, the server, and fleet-wide views clearly labeled, so you can see where each reading and action belongs.</p>
+<p>Muster is a native SwiftUI app for macOS 14 and later. It keeps Mac, server, and fleet-wide readings separate so you can see what each report describes and whether the reading is current.</p>
 <ul>
-  <li>Inspect configuration compliance and drift, service health, and the tools installed for each coding seat.</li>
-  <li>View server status, resource limits, Operator activity, app processes, and virtual-machine reports.</li>
-  <li>Review plans for supported administration actions before confirming them.</li>
+  <li><strong>Apps, Work, And Seats.</strong> See active work by machine. Check seat and session status and compare installed tools, hooks, skills, and permissions.</li>
+  <li><strong>Configuration And Drift.</strong> Open the Compliance Grid to see what changed and review drift history. Check the affected rule before applying a supported fix.</li>
+  <li><strong>Services And Resources.</strong> Inspect background agents, server status, worker health, application processes, resource limits, and virtual-machine reports. Stale or missing reports are shown as such.</li>
+  <li><strong>Session Activity.</strong> See whether session routing is healthy and review the outcomes of recent follow-ups.</li>
+  <li><strong>Plan, Confirm, And Check.</strong> Preview supported changes before committing them. Actions that require Touch ID ask for it after the plan; Action History shows what was recorded.</li>
 </ul>
 <h2>Getting Started</h2>
 <p>Muster is available as source in the <a href="https://github.com/Simple-With-Us/AI-Fleet-Coordinator/tree/main/muster">Muster directory and build guide</a>.  Building requires macOS 14 or later, Xcode, XcodeGen, and a valid Developer ID signing identity.  Fleet reports and controls also require the tools and access described in that guide.</p>
 <h2>iPhone and iPad Companion</h2>
-<p>The public <a href="https://github.com/Simple-With-Us/AI-Fleet-Coordinator/tree/main/muster-ios">companion source</a> includes simulator builds with sample data.  The project documents a separate device build; this site does not offer an iPhone or iPad install link.</p>
+<p>The public <a href="https://github.com/Simple-With-Us/AI-Fleet-Coordinator/tree/main/muster-ios">companion source</a> covers Overview, Fleet, searchable Activity, and a widget preview. The simulator uses sample data and the release build starts disconnected. No live control or public iPhone or iPad install is offered here.</p>
 <section class="screenshots" aria-labelledby="screenshots-title">
   <h2 id="screenshots-title">Screenshots</h2>
   <div class="screenshot-grid">
