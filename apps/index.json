@@ -444,7 +444,7 @@
       ],
       "status": "beta",
       "statusText": "Mac download · iOS TestFlight beta",
-      "icon": "/assets/app-icons/hoghunter.png",
+      "icon": "/assets/app-icons/hoghunter-macos.png",
       "accent": "#92400e",
       "page": "/hoghunter/",
       "support": "/hoghunter/support.html",
