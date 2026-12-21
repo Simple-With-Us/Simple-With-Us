@@ -202,10 +202,11 @@
       "tagline": "Check fleet health, coding seats, and configuration drift from a native Mac app.",
       "shelf": "coding",
       "platforms": [
-        "macOS"
+        "macOS",
+        "iOS"
       ],
       "status": "source",
-      "statusText": "Mac app from source",
+      "statusText": "Mac app and iPhone companion from source",
       "icon": "/assets/app-icons/muster.png",
       "accent": "#0284c7",
       "page": "/muster/",
@@ -218,7 +219,8 @@
         "brew": null
       },
       "bundleIds": [
-        "services.jays.Muster"
+        "services.jays.Muster",
+        "com.simplewithus.muster.ios"
       ],
       "appleIds": {},
       "associatedDomains": false,
@@ -230,6 +232,14 @@
           "url": "https://github.com/Simple-With-Us/AI-Fleet-Coordinator",
           "verifiedOn": "2026-11-13",
           "verification": "Public repository visibility verified through the GitHub relay.  Current source and setup documentation inspected; no installation or public binary verified."
+        },
+        "iOS": {
+          "status": "source",
+          "label": "iPhone and iPad companion source",
+          "channel": "source",
+          "url": "https://github.com/Simple-With-Us/AI-Fleet-Coordinator",
+          "verifiedOn": "2026-12-21",
+          "verification": "The public muster-ios project documents iPhone and iPad builds and simulator tests. No public install link is documented."
         }
       }
     },
@@ -714,11 +724,11 @@
       "availability": {
         "iOS": {
           "status": "unverified",
-          "label": "Not available to install yet",
+          "label": "No public download listed",
           "channel": null,
           "url": null,
-          "verifiedOn": "2026-10-03",
-          "verification": "The iOS build is an App Clip, and the fleet Apple registry synced 2026-10-02 carries no App Store Connect record for it.  Apple does not invoke an App Clip on a device without its parent app, so the clip cannot open today and no install link is offered."
+          "verifiedOn": "2026-12-21",
+          "verification": "Public source includes an iPhone app, a share extension, and an App Clip. The product website does not publish an App Store or TestFlight install link, and Apple's U.S. storefront did not return a public listing for the app. Private beta availability was not checked."
         },
         "Web": {
           "status": "live",

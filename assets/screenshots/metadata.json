@@ -38,7 +38,7 @@
     {
       "src": "/assets/screenshots/codecaps/ios-fleet-status.webp",
       "width": 1206,
-      "height": 2622,
+      "height": 2620,
       "alt": "CodeCaps on iPhone showing quota bars and reset times for five providers",
       "caption": "Check provider quotas and reset times from iPhone. Shown with sample data."
     }
@@ -119,6 +119,15 @@
       "height": 831,
       "alt": "BotFleet scheduled routines and background tasks",
       "caption": "Automated background routines and scheduled task execution."
+    }
+  ],
+  "muster": [
+    {
+      "src": "/assets/screenshots/muster/apps-and-work.webp",
+      "width": 856,
+      "height": 880,
+      "alt": "Muster Apps and Work view listing a sample pull request, a claim, and a Mac task lane",
+      "caption": "Review pull requests, work claims, and local task lanes together. Shown with sample data."
     }
   ],
   "socratic-trade": [
