@@ -18,7 +18,7 @@ Last re-derived: 2026-10-03.
 | `socratic-trade.png` | `Simple-With-Us/Socratic-Trade` — `ios/SocraticTrade/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png` |
 | `socratic-trade.svg` | Byte-identical copy of the fleet mirror `agent-logos/app-st.svg`.  It has no vector counterpart in the Socratic Trade repo, so it is a mirror, not an app master. |
 | `congress-trade.png` | `Simple-With-Us/Congress.Trade` — `clients/ios/CongressTrade/Assets.xcassets/AppIcon.appiconset/AppIcon.png` |
-| `hoghunter.png` | `Simple-With-Us/HogHunter` — `ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png` |
+| `hoghunter.png` | [HogHunter macOS release v0.1.0-build.202612191959](https://github.com/Simple-With-Us/HogHunter/releases/tag/v0.1.0-build.202612191959) — `Assets.xcassets/AppIcon.appiconset/icon_512x512@2x.png` |
 | `contactlogo.png` | `Simple-With-Us/ContactLogo` — `Apps/ContactLogoiOS/Assets.xcassets/AppIcon.appiconset/icon_1024x1024.png` |
 | `dealdex.png` | `Simple-With-Us/DealDex` — `native/ios/DealDex/Assets.xcassets/AppIcon.appiconset/Icon-1024.png` |
 | `autorotate.png` | `Simple-With-Us/Autorotate` — `apple/TopSpin-iOS/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png` |
