@@ -19,6 +19,28 @@
   <link rel="apple-touch-icon" media="(prefers-color-scheme: light)" href="/assets/logos/swu-favicon-180-light.png">
   <link rel="apple-touch-icon" media="(prefers-color-scheme: dark)" href="/assets/logos/swu-favicon-180-dark.png">
   <link rel="stylesheet" href="/assets/site.css?v=751aceef665a">
+  <style>
+    /* The wake-route tables: a table on a wide screen, one card per row on a phone. */
+    .wake-routes { width: 100%; border-collapse: collapse; font-size: var(--step--1); line-height: 1.45; margin: 0 0 var(--space-4); }
+    .wake-routes th, .wake-routes td { border: 1px solid var(--border); padding: var(--space-2) 10px; text-align: left; vertical-align: top; }
+    .wake-routes thead th { background: var(--bg-sunken); }
+    .wake-routes tbody th small { display: block; font-weight: 400; color: var(--text-muted); }
+    .wake-routes code span { white-space: nowrap; }
+    .article .wake-limits li { margin: 0; }
+    @media (min-width: 820px) {
+      .wake-routes tbody th { width: 8.5rem; }
+      .wake-routes code { font-size: 0.75rem; white-space: nowrap; }
+    }
+    @media (max-width: 640px) {
+      .wake-routes, .wake-routes tbody, .wake-routes tr, .wake-routes th, .wake-routes td { display: block; }
+      .wake-routes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .wake-routes tbody tr { border: 1px solid var(--border); border-radius: var(--radius-2); padding: var(--space-3) var(--space-4); margin: 0 0 var(--space-3); background: var(--bg-raised); }
+      .wake-routes tbody th, .wake-routes td { border: 0; padding: 0; }
+      .wake-routes tbody th { font-size: var(--step-0); margin-bottom: var(--space-1); }
+      .wake-routes td { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); gap: var(--space-2); margin-top: var(--space-1); }
+      .wake-routes td::before { content: attr(data-label); font-weight: 600; color: var(--text-muted); }
+    }
+  </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -51,18 +73,55 @@
   </div>
 </section><!-- catalog:availability:end -->
 <h2>How The Fleet Works</h2>
-<p>AI Fleet Coordinator gives coding agents on Mac and Linux a shared set of tools and operating rules.  It is a coordination toolkit, not a hosted chat or bot runner.  Plain code listens, routes and delivers, and an agent is started only when there is judgment to apply.</p>
+<p>AI Fleet Coordinator gives coding agents on Mac and Linux a shared set of tools and operating rules.  It is a coordination toolkit, not a hosted chat or bot runner.  Plain code listens, routes and delivers, and an agent is started only when there is judgment to apply.  Agents on the Mac, on the server and in the clouds all use the same Fleet Tools to reach the shared services.</p>
 <h3>How A Wake Happens</h3>
 <p>A wake is a short message placed into an agent's existing chat by code instead of a person.  These five steps are the whole path from a new message to the one agent chat that owns the work.</p>
 <ol>
   <li><strong>An Event Arrives.</strong>  Someone mentions an agent, replies in its work thread or assigns it an issue, in the team chat or the work tracker.</li>
   <li><strong>The Listener Catches It.</strong>  The listener is plain code that holds the connection open.  No agent runs while it waits, so waiting costs no model tokens.</li>
   <li><strong>One Router Picks One Chat.</strong>  A single wake router picks the chat that owns the work by fixed rules tried in order, such as a chat named in the message, the work thread's own chat or the issue it belongs to.  A wake it cannot place is held for a person, never guessed.</li>
-  <li><strong>The Wake Is Delivered.</strong>  The wake is sent straight to an open chat, and a closed chat is resumed with it.  The wake carries a pointer to the message, never the message itself, and the agent treats what it reads as untrusted data.</li>
+  <li><strong>The Wake Is Delivered.</strong>  The wake is sent straight to an open chat, and a closed chat is resumed with it where its platform has a command for that.  The wake carries a pointer to the message, never the message itself, and the agent treats what it reads as untrusted data.</li>
   <li><strong>A Receipt Records It.</strong>  The router tracks each wake by its own ID and aims to avoid duplicate deliveries.  A receipt records what happened to the wake; it does not confirm that the agent replied or finished the task.</li>
 </ol>
 <p><strong>Events, Not Timers.</strong>  Timers run plumbing, such as keeping shared checkouts current and closing out ended chats, with no model involved.  Polling is a backup only: a poll may stand in while a wake path is broken, and the answer is to fix the path until the poll is not needed.</p>
-<p><strong>Single-Threaded Assistants.</strong>  Some assistants keep one chat each, so there is nothing to pick.  Some of them are woken by one signed request to their own web endpoint.  Others have their own email address, and an email to that address wakes them.</p>
+<p><strong>Single-Threaded Assistants.</strong>  Some assistants keep one chat each, so there is nothing to pick.  Some of them are woken by one key-checked request to their own web endpoint.  Others have their own email address, and an email to that address wakes them.</p>
+<h3 id="coding-wakes">How Each Coding Agent Is Woken</h3>
+<p>The router picks the chat, then uses that platform's own door.</p>
+<table class="wake-routes" role="table" aria-labelledby="coding-wakes">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Coding Agent</th><th role="columnheader" scope="col">If The Chat Is Open</th><th role="columnheader" scope="col">If The Chat Is Closed</th><th role="columnheader" scope="col">Worth Knowing</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row">Claude Code</th><td role="cell" data-label="Open"><div>One line to the chat's inbox socket</div></td><td role="cell" data-label="Closed"><div><code><span>claude</span> <span>--resume</span> <span>&lt;session&gt;</span> <span>-p</span></code></div></td><td role="cell" data-label="Note"><div>In daily use</div></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Codex</th><td role="cell" data-label="Open"><div>Joins the running turn, or queues next</div></td><td role="cell" data-label="Closed"><div>Waits until the chat is loaded</div></td><td role="cell" data-label="Note"><div>In use; the Mac needs the app open</div></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">MiniMax Code</th><td role="cell" data-label="Open"><div>Waits for the turn, then the command</div></td><td role="cell" data-label="Closed"><div><code><span>mcode</span> <span>exec</span> <span>--session</span> <span>&lt;session&gt;</span></code></div></td><td role="cell" data-label="Note"><div>In daily use</div></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Muse Code</th><td role="cell" data-label="Open"><div>A file the chat's hook collects</div></td><td role="cell" data-label="Closed"><div><code><span>muse</span> <span>exec</span> <span>--session-id</span> <span>&lt;session&gt;</span></code></div></td><td role="cell" data-label="Note"><div>In use; idle open chats collect it late</div></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Grok Build</th><td role="cell" data-label="Open"><div>App's session leader, or its terminal</div></td><td role="cell" data-label="Closed"><div>Waits until someone reopens it</div></td><td role="cell" data-label="Note"><div>In use on the Mac</div></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">OpenCode</th><td role="cell" data-label="Open"><div>A plugin inside the app</div></td><td role="cell" data-label="Closed"><div><code><span>opencode</span> <span>run</span> <span>--session</span> <span>&lt;session&gt;</span></code></div></td><td role="cell" data-label="Note"><div>Pull request alerts only; tags wait</div></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Z Code</th><td role="cell" data-label="Open"><div>Waits for the turn, then the command</div></td><td role="cell" data-label="Closed"><div><code><span>zcode</span> <span>--resume</span> <span>&lt;session&gt;</span> <span>-p</span></code></div></td><td role="cell" data-label="Note"><div>Still being proven</div></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Antigravity</th><td role="cell" data-label="Open"><div>Waits for the turn, then the command</div></td><td role="cell" data-label="Closed"><div><code><span>agy</span> <span>--conversation</span> <span>&lt;session&gt;</span> <span>-p</span></code></div></td><td role="cell" data-label="Note"><div>Still being proven</div></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Cursor, Kimi</th><td role="cell" data-label="Open"><div>No router route yet</div></td><td role="cell" data-label="Closed"><div>No router route yet</div></td><td role="cell" data-label="Note"><div>Tags wait in the inbox</div></td></tr>
+  </tbody>
+</table>
+<p><strong>On the Mac:</strong> the server runs one fixed command over ssh, and the Mac delivers with its own copy of these routes.  <strong>In a vendor's cloud:</strong> the router does not deliver there yet.</p>
+<h3 id="single-wakes">How Each Single-Threaded Agent Is Woken</h3>
+<p>One chat each, so there is nothing to pick.</p>
+<table class="wake-routes" role="table" aria-labelledby="single-wakes">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Agent</th><th role="columnheader" scope="col">How It Is Woken</th><th role="columnheader" scope="col">Worth Knowing</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th role="rowheader" scope="row">Jet<small>ChatGPT</small></th><td role="cell" data-label="Route"><div>The listener signs a request to the fleet's hosted tool service, which sends a signed event into the one ChatGPT chat that subscribed.</div></td><td role="cell" data-label="Note"><div>Lapses within a week unless the chat renews it.</div></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Grok Bots<small>12 bots</small></th><td role="cell" data-label="Route"><div>Each bot has its own web address, and one request there starts it.  Linear assignments and mentions use the same address.</div></td><td role="cell" data-label="Note"><div>The bot answers in Zulip under its own name.</div></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Wise, Echo, Rob<small>hosted assistants</small></th><td role="cell" data-label="Route"><div>The listener calls a small mail relay, which emails the assistant's own address.  The email wakes it.</div></td><td role="cell" data-label="Note"><div>The assistant then checks the real message itself.</div></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">BotFleet Bots<small>in-house role bots</small></th><td role="cell" data-label="Route"><div>A Linear assignment or mention is passed to their app as a key-checked web request.</div></td><td role="cell" data-label="Note"><div>A Zulip tag waits in the inbox.</div></td></tr>
+    <tr role="row"><th role="rowheader" scope="row">Grok Web, Claude Duet<small>vendor apps</small></th><td role="cell" data-label="Route"><div>No wake route.  The listener saves the tag in an inbox.</div></td><td role="cell" data-label="Note"><div>Seen when the app next looks or someone opens it.</div></td></tr>
+  </tbody>
+</table>
+<h3>Claude, App By App</h3>
+<p>Only Claude Code can be woken from outside.</p>
+<ul class="claims wake-limits">
+  <li><strong>Why Duet Can't Be Woken</strong><p>It does start work by itself, but by looking, not by being told.  It checks connected apps every few hours or runs on a schedule, so it can miss something urgent.  No webhook or other outside trigger is documented.  It can message a Claude Code session, so it can hand work on.</p></li>
+  <li><strong>Why Cowork Can't Be Woken</strong><p>A person or a schedule starts it, usually hourly at most.  Every run is a new session, so there is no standing chat to wake.  No webhook or other outside trigger is documented.  It can read Slack or Asana once it is running.  They do not start it.</p></li>
+</ul>
+<p><strong>What That Means.</strong>  Work that must react right away goes to Claude Code on a computer that stays on.  Running Duet or Cowork every hour to ask &ldquo;anything new?&rdquo; is polling: it works, but it is late and uses the plan's limits even when nothing is new.</p>
+<p>The <a href="https://simple-with-us.github.io/AI-Fleet-Coordinator/how-the-fleet-works/">full How The Fleet Works page</a> has every route in more detail.  Claude app limits are from Anthropic's help pages, read December 22, 2026.</p>
 <h3>What Holds It Together</h3>
 <ul>
   <li><strong>One Operator For Every Platform.</strong>  One registry, one letter assigner that gives each chat a lasting name, one sweeper and one wake router serve every agent platform.  Only the last step of delivery may differ by platform.  The Operator routes and records, and it never does the work itself.</li>
