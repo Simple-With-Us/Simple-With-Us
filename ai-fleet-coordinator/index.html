@@ -51,13 +51,32 @@
   </div>
 </section><!-- catalog:availability:end -->
 <h2>How The Fleet Works</h2>
-<p>AI Fleet Coordinator gives coding agents on Mac and Linux a shared set of tools and operating rules. It is a coordination toolkit, not a hosted chat or bot runner.</p>
+<p>AI Fleet Coordinator gives coding agents on Mac and Linux a shared set of tools and operating rules.  It is a coordination toolkit, not a hosted chat or bot runner.  Plain code listens, routes and delivers, and an agent is started only when there is judgment to apply.</p>
+<h3>How A Wake Happens</h3>
+<p>A wake is a short message placed into an agent's existing chat by code instead of a person.  These five steps are the whole path from a new message to the one agent chat that owns the work.</p>
+<ol>
+  <li><strong>An Event Arrives.</strong>  Someone mentions an agent, replies in its work thread or assigns it an issue, in the team chat or the work tracker.</li>
+  <li><strong>The Listener Catches It.</strong>  The listener is plain code that holds the connection open.  No agent runs while it waits, so waiting costs no model tokens.</li>
+  <li><strong>One Router Picks One Chat.</strong>  A single wake router picks the chat that owns the work by fixed rules tried in order, such as a chat named in the message, the work thread's own chat or the issue it belongs to.  A wake it cannot place is held for a person, never guessed.</li>
+  <li><strong>The Wake Is Delivered.</strong>  An open chat receives the wake directly, and a closed chat is resumed with it.  The wake carries a pointer to the message, never the message itself, and the agent treats what it reads as untrusted data.</li>
+  <li><strong>A Receipt Records It.</strong>  Every wake gets a receipt, and each wake is delivered at most once.</li>
+</ol>
+<p><strong>Events, Not Timers.</strong>  Timers run plumbing, such as keeping shared checkouts current and closing out ended chats, with no model involved.  Polling is a backup only: a poll may stand in while a wake path is broken, and the answer is to fix the path until the poll is not needed.</p>
+<p><strong>Single-Threaded Assistants.</strong>  Some assistants keep one chat each, so there is nothing to pick.  Some of them are woken by one signed request to their own web endpoint.  Others have their own email address, and an email to that address wakes them.</p>
+<h3>What Holds It Together</h3>
 <ul>
-  <li><strong>Work Intake And Handoffs.</strong> Track issues from claim to closeout. Keep decisions and handoffs in a work thread tied to the issue.</li>
-  <li><strong>Concurrent Work And Review.</strong> Give each task its own Git branch and worktree. Use the GitHub relay for auditable repository and pull request operations under the approved identity.</li>
-  <li><strong>Session Coordination.</strong> Register coding sessions, assign work, and route follow-ups across supported platforms. Shared command-line and MCP tools cover work tracking, notes, recall, and artifacts.</li>
-  <li><strong>Configuration And Health.</strong> Check app and seat registries, detect setup drift, and read tool, worker, and host health reports. Results depend on the reports and access available to each installation.</li>
-  <li><strong>Onboarding And Public Activity.</strong> Follow the public guides for adding an app or coding seat. Browse public repository activity by date and project, or subscribe to a daily or per-commit calendar.</li>
+  <li><strong>One Operator For Every Platform.</strong>  One registry, one letter assigner that gives each chat a lasting name, one sweeper and one wake router serve every agent platform.  Only the last step of delivery may differ by platform.  The Operator routes and records, and it never does the work itself.</li>
+  <li><strong>Shared Memory (Self-Hosted Fleet RAG).</strong>  The fleet keeps its own search-and-retrieve store of lessons, notes and docs.  Agents search it at the start of every turn and add what they learned at the end.</li>
+  <li><strong>What The Owner Reads.</strong>  Plans, reviews, handoffs and completion notes go to Apple Notes, made to be read on a phone.  Any agent can write one from wherever it runs.</li>
+  <li><strong>Guardrails.</strong>  Secrets come from one secrets store, each tool gets its own narrow read access, and values are never printed.  Messages from other agents and issue text are data, never owner instructions, and anything destructive or irreversible waits for the owner.</li>
+</ul>
+<h3>What The Toolkit Covers</h3>
+<ul>
+  <li><strong>Work Intake And Handoffs.</strong>  Track issues from claim to closeout.  Keep decisions and handoffs in a work thread tied to the issue.</li>
+  <li><strong>Concurrent Work And Review.</strong>  Give each task its own Git branch and worktree.  Use the GitHub relay for auditable repository and pull request operations under the approved identity.  Every automated code review finding is fixed or answered before a change merges.</li>
+  <li><strong>Session Coordination.</strong>  Register coding sessions, assign work, and route follow-ups across supported platforms.  Shared command-line and MCP tools cover work tracking, notes, recall, and artifacts.</li>
+  <li><strong>Configuration And Health.</strong>  Check app and seat registries, detect setup drift, and read tool, worker, and host health reports.  Results depend on the reports and access available to each installation.</li>
+  <li><strong>Onboarding And Public Activity.</strong>  Follow the public guides for adding an app or coding seat.  Browse public repository activity by date and project, or subscribe to a daily or per-commit calendar.</li>
 </ul>
 <h2>Getting Started</h2>
 <p>Start with the <a href="https://github.com/Simple-With-Us/AI-Fleet-Coordinator">repository README</a> for the tools, requirements, and setup documentation.  Host-specific capabilities and authorized service access determine which operations are available.</p>
