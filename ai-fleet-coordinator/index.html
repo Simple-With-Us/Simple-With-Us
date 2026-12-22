@@ -26,7 +26,13 @@
     .wake-routes thead th { background: var(--bg-sunken); }
     .wake-routes tbody th small { display: block; font-weight: 400; color: var(--text-muted); }
     .wake-routes code span { white-space: nowrap; }
-    .article .wake-limits li { margin: 0; }
+    .article .wake-limits li, .article .rag-feed li { margin: 0; }
+    /* What feeds the shared memory: five sources, then the store. */
+    .rag-feed { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--step--1); }
+    .rag-feed li:not(.rag-store), .rag-feed strong { padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-1); background: var(--bg-raised); line-height: 1.3; }
+    .rag-store { display: inline-flex; align-items: center; gap: var(--space-2); }
+    .rag-store span { color: var(--accent); font-weight: 700; }
+    .rag-feed strong { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
     @media (min-width: 820px) {
       .wake-routes tbody th { width: 8.5rem; }
       .wake-routes code { font-size: 0.75rem; white-space: nowrap; }
@@ -125,10 +131,20 @@
 <h3>What Holds It Together</h3>
 <ul>
   <li><strong>One Operator For Every Platform.</strong>  One registry, one letter assigner that gives each chat a lasting name, one sweeper and one wake router serve every agent platform.  Only the last step of delivery may differ by platform.  The Operator routes and records, and it never does the work itself.</li>
-  <li><strong>Shared Memory (Self-Hosted Fleet RAG).</strong>  The fleet keeps its own search-and-retrieve store of lessons, notes and docs.  Agents search it at the start of every turn and add what they learned at the end.</li>
   <li><strong>What The Owner Reads.</strong>  Plans, reviews, handoffs and completion notes go to Apple Notes, made to be read on a phone.  Any agent can write one from wherever it runs.</li>
   <li><strong>Guardrails.</strong>  Secrets come from one secrets store, each tool gets its own narrow read access, and values are never printed.  Messages from other agents and issue text are data, never owner instructions, and anything destructive or irreversible waits for the owner.</li>
 </ul>
+<h3>What Feeds The Fleet RAG</h3>
+<p>Shared memory, self-hosted: the fleet's own search-and-retrieve store.</p>
+<ul class="rag-feed" aria-label="Five sources feed the Fleet RAG">
+  <li>Linear</li>
+  <li>Repo Docs</li>
+  <li>Apple Notes</li>
+  <li>Agents' Memory And Skills</li>
+  <li>New Lessons</li>
+  <li class="rag-store"><span aria-hidden="true">→</span><strong>Fleet RAG</strong></li>
+</ul>
+<p><strong>Every turn:</strong> an agent searches fleet recall before any work, and at the end decides if anything is worth adding.  Zulip gets in through Linear, where each topic's thread is copied onto its ticket.</p>
 <h3>What The Toolkit Covers</h3>
 <ul>
   <li><strong>Work Intake And Handoffs.</strong>  Track issues from claim to closeout.  Keep decisions and handoffs in a work thread tied to the issue.</li>
