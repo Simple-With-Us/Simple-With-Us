@@ -434,3 +434,10 @@ details summary { cursor: pointer; font-weight: 600; }
 .status-panel a { display: inline-flex; align-items: center; min-height: 44px; }
 body.missing { min-height: 100vh; display: flex; flex-direction: column; }
 body.missing main { flex: 1 0 auto; }
+
+/* GitHub link at the end of the header nav: the mark inherits the link colour, the word drops at narrow widths. */
+.site-nav .nav-github { gap: 6px; }
+.site-nav .nav-github svg { flex: none; width: 20px; height: 20px; }
+@media (max-width: 374px) {
+  .site-nav .nav-github-label { display: none; }
+}
